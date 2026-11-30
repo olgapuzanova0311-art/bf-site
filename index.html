@@ -1144,7 +1144,7 @@ body.ph-doors .player{height:calc(100vh - 560px)}
     if(ph==="live"){$(".js-wh").innerHTML='Мы <span class="hl">в эфире</span>';$(".js-wp").textContent="Смотрите прямо в этом окне. Кодовое слово прозвучит в конце"}
     else if(doors(ph)){$(".js-wh").innerHTML='Начинаем <span class="hl">в 19:00</span>';$(".js-wp").textContent="Окно эфира уже открыто, заходите заранее и пишите в чат, откуда вы"}
     if(ph==="sale"||ph==="closed"){$(".js-wh").innerHTML='Запись <span class="hl">эфира</span>';$(".js-wp").textContent=ph==="sale"?"Доступна до 30 ноября":"Эфир прошёл"}
-    var cta=ph==="live"?["Смотреть эфир","#watch"]:ph==="sale"?["Выбрать лот","#lots"]:ph==="closed"?["Написать нам",MANAGER]:reg?["Мои подарки","#gifts"]:["Занять место","#regform"];
+    var cta=ph==="live"?["Смотреть эфир","#watch"]:ph==="sale"?["Выбрать лот","#lots"]:ph==="closed"?["Написать менеджеру",MANAGER]:reg?["Мои подарки","#gifts"]:["Занять место","#regform"];
     var wb=$(".js-whybtn");wb.href=reg?"#gifts":"#regform";wb.innerHTML=(reg?"К моим подаркам":"Занять место бесплатно")+' <span class="arr">→</span>';
     [$(".js-topbtn"),$(".js-mbtn")].forEach(function(b){b.href=cta[1];b.textContent=cta[0]});
     if(ph==="sale")$(".js-finh").innerHTML='До 30.11<br><span class="hl">23:59</span>';
@@ -1156,7 +1156,7 @@ body.ph-doors .player{height:calc(100vh - 560px)}
     if(open){$(".js-lotsh").innerHTML='Чёрная пятница <span class="hl">открыта</span>';$(".js-lotsp").textContent=ph==="early"?"Вы видите цены на час раньше всех. Остальные увидят их в 19:00":"До 30 ноября 23:59. Нажмите «Зафиксировать подарки», оставьте имя, телефон и почту, и подарки останутся за вами"}
     if(ph==="live"&&!open){$(".js-lotsh").innerHTML='Лоты откроются <span class="hl">в 19:15</span>';$(".js-lotsp").textContent="Смотрите эфир, сейчас я всё покажу"}
     if(ph==="live"&&!open){$(".js-lvb").textContent="Лоты откроются в 19:15";$(".js-lvp").textContent="Смотрите эфир: я покажу их прямо сейчас"}
-    if(ph==="closed"){$(".js-lotsh").innerHTML='Чёрная пятница <span class="hl">закрыта</span>';$(".js-lotsp").textContent="Спасибо всем, кто был с нами. Вопросы: @puzanovateam"}
+    if(ph==="closed"){$(".js-lotsh").innerHTML='Все лоты <span class="hl">сгорели</span> 🔥';$(".js-lotsp").textContent="Чёрная пятница закончилась 30 ноября в 23:59. Спасибо всем, кто успел! Не успели? Напишите менеджеру, подскажем, как попасть в обучение";var hb=$(".js-lotsp").parentNode;if(!hb.querySelector(".js-closedbtn")){var cb=document.createElement("a");cb.className="btn btn-p js-closedbtn";cb.href=MANAGER;cb.target="_blank";cb.rel="noopener";cb.style.marginTop="20px";cb.innerHTML='Написать менеджеру <span class="arr">→</span>';hb.appendChild(cb)}}
     $(".js-b24").hidden=!pre;["#lotinfo","#value","#how","#calc","#lfaq","#mgr"].forEach(function(id){$(id).hidden=!open||ph==="closed"});$(".js-wcta").hidden=!(doors(ph)||ph==="sale");
     $$(".lot .price").forEach(function(x){x.hidden=ph==="closed"});$$(".lot").forEach(function(x){x.classList.toggle("lockd",!open||ph==="closed")});
     ["#gifts","#efir","#watch","#office","#why"].forEach(function(id){$(id).hidden=ph==="closed"});if(ph==="sale"&&!RECORD_EMBED)$("#watch").hidden=true;$$(".js-toplive").forEach(function(x){x.hidden=(ph==="sale"&&!RECORD_EMBED)||ph==="closed"});if(ph==="sale"&&RECORD_EMBED){$$(".js-toplive").forEach(function(x){x.innerHTML="<i></i>Смотреть запись"});var wb=$(".js-wbiz");if(wb){wb.href=RECORD_URL;wb.innerHTML='▶ Смотреть запись на YouTube <span class="arr">↗</span>'}}$(".mq").hidden=ph==="closed";
